@@ -69,6 +69,16 @@ h2{font-size:23px;line-height:1.25;margin:7px 0 12px;letter-spacing:-.5px}
 .note{padding:14px 16px;border-left:3px solid var(--green2);background:#172019;border-radius:0 9px 9px 0;color:var(--muted);font-size:13px;margin:18px 0 0}
 .transparency{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .transparency .card{height:100%}
+.leaderboard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status-pill{display:inline-flex;padding:5px 10px;border:1px solid #4a6345;border-radius:99px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+.leaderboard-empty{margin-top:18px;padding:25px 18px;border:1px dashed #435444;border-radius:13px;text-align:center;background:#101812}
+.leaderboard-empty strong{display:block;color:var(--green);font-size:18px;margin-bottom:5px}
+.leaderboard-empty p{max-width:600px;margin:0 auto;color:var(--muted);font-size:13px}
+.rank-rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.rank-rule{padding:15px;border-radius:12px;background:#101612;border:1px solid var(--line)}
+.rank-rule strong{display:block;color:var(--green);font-size:13px;margin-bottom:4px}
+.rank-rule span{font-size:12px;color:var(--muted)}
+.founding-label{display:inline-block;padding:4px 8px;border-radius:6px;background:#263b27;color:#c8f2a5;font-size:11px;font-weight:800;letter-spacing:.7px}
 footer{text-align:center;padding:34px 20px;color:#7f8d81;border-top:1px solid #202a23;font-size:12px;margin-top:45px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:680px){
@@ -92,6 +102,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
  .budget-list dt:last-of-type,.budget-list dd:last-of-type{border-bottom:0}
  .amount{font-size:34px}
  .device-visual{height:125px}
+ .rank-rules{grid-template-columns:1fr}
+ .leaderboard-empty{padding:21px 14px}
 }
 @media(max-width:380px){.budget-list dd{font-size:13px}.stats{font-size:12px}.actions>*{width:100%}}
 </style>
@@ -102,6 +114,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
   <nav aria-label="Main navigation">
     <a href="#about" data-i18n="navAbout">The idea</a>
     <a href="#goal" data-i18n="navGoal">The goal</a>
+    <a href="#leaderboard" data-i18n="navRanks">Leaderboard</a>
     <a href="#breakdown" data-i18n="navPlan">The plan</a>
     <div class="language-switch" role="group" aria-label="Choose language">
       <button type="button" class="active" data-language="en" aria-pressed="true">EN</button>
@@ -154,6 +167,25 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
       <article class="step"><span class="step-num">03</span><h3 data-i18n="step3Title">Spread the word</h3><p data-i18n="step3Text">Sharing the page is optional and helps more people discover the experiment.</p></article>
     </div>
   </section>
+  <section class="section card" id="leaderboard">
+    <div class="leaderboard-head">
+      <div>
+        <div class="eyebrow" data-i18n="rankEyebrow">THE COMMUNITY</div>
+        <h2 data-i18n="rankTitle">Supporter Leaderboard</h2>
+      </div>
+      <span class="status-pill" data-i18n="rankStatus">COMING SOON</span>
+    </div>
+    <p class="muted" data-i18n="rankIntro">The top 100 verified supporters will be recognized here. No names or contribution amounts will appear until the participant chooses to make them public.</p>
+    <div class="leaderboard-empty">
+      <strong data-i18n="rankEmptyTitle">The first places are still waiting</strong>
+      <p data-i18n="rankEmptyText">The leaderboard will go live after secure payments, verified records, and participant privacy choices are connected. No sample names or invented contributions are shown.</p>
+    </div>
+    <div class="rank-rules">
+      <div class="rank-rule"><strong data-i18n="foundingTitle">SINCE GTA VI · FOUNDING 100</strong><span data-i18n="foundingText">The first 100 people with verified contributions receive this limited digital badge and keep their permanent participant number.</span></div>
+      <div class="rank-rule"><strong data-i18n="amountTitle">PRIVATE CONTRIBUTIONS</strong><span data-i18n="amountText">Amounts stay private by default. If the top contribution reaches US$100, the public-amount feature can unlock, but each person must still explicitly consent before their amount is displayed.</span></div>
+    </div>
+    <p class="note" data-i18n="rankNote">Participant numbers are permanent. Leaderboard positions can change as new verified contributions arrive. Public display is optional and can be withdrawn.</p>
+  </section>
   <section class="section card" id="breakdown">
     <div class="eyebrow" data-i18n="planEyebrow">THE PLAN</div>
     <h2 data-i18n="breakdownTitle">Where the money would go</h2>
@@ -182,7 +214,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 <script>
 const translations={
 en:{
-pageTitle:"The $1 Experiment",navAbout:"The idea",navGoal:"The goal",navPlan:"The plan",
+pageTitle:"The $1 Experiment",navAbout:"The idea",navGoal:"The goal",navPlan:"The plan",navRanks:"Leaderboard",
 tag:"A SMALL IDEA. A REAL-WORLD EXPERIMENT.",heroLine1:"What can",heroLine2:"one dollar start?",
 heroSubtitle:"I'm Christian. This is a personal experiment to see whether small, completely voluntary contributions can add up toward one ambitious tech goal. Every update will be honest, visible, and based on what has actually happened.",
 shareButton:"Share the experiment",learnButton:"See how it works",shareNote:"No payments are being accepted on this page yet.",
@@ -194,10 +226,10 @@ step1Title:"A clear goal",step1Text:"The target and intended use of funds are st
 planEyebrow:"THE PLAN",breakdownTitle:"Where the money would go",phoneLabel:"Samsung Galaxy Z Fold8 Ultra · 512 GB · Green Shadow",accessoriesLabel:"Accessories",protectionLabel:"Device protection",pendingEstimate:"Estimate pending",breakdownNote:"The phone price is a working reference, not a final total. Accessories and protection are not included yet.",
 transparencyEyebrow:"NO SURPRISES",transparencyTitle:"Built around transparency",transparencyText:"This is a personal fundraising project, not a registered charity. There are no financial returns, rewards, or benefits promised in exchange for support. The goal is to communicate clearly and report progress honestly.",
 rightNowEyebrow:"CURRENT STATUS",rightNowTitle:"The experiment is getting ready",rightNowText:"The page is live, but payment options are not enabled yet. For now, you can share the project link. Any future payment method will be added only after it is properly set up and supervised.",
-footer:"A personal project by Christian.",shareText:"Discover The $1 Experiment — a transparent personal project.",copiedMessage:"Project link copied.",copyLinkPrompt:"Copy this project link:",shareError:"Unable to share the project. Please copy the page link from your browser."
+rankEyebrow:"THE COMMUNITY",rankTitle:"Supporter Leaderboard",rankStatus:"COMING SOON",rankIntro:"The top 100 verified supporters will be recognized here. No names or contribution amounts will appear until the participant chooses to make them public.",rankEmptyTitle:"The first places are still waiting",rankEmptyText:"The leaderboard will go live after secure payments, verified records, and participant privacy choices are connected. No sample names or invented contributions are shown.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"The first 100 people with verified contributions receive this limited digital badge and keep their permanent participant number.",amountTitle:"PRIVATE CONTRIBUTIONS",amountText:"Amounts stay private by default. If the top contribution reaches US$100, the public-amount feature can unlock, but each person must still explicitly consent before their amount is displayed.",rankNote:"Participant numbers are permanent. Leaderboard positions can change as new verified contributions arrive. Public display is optional and can be withdrawn.",footer:"A personal project by Christian.",shareText:"Discover The $1 Experiment — a transparent personal project.",copiedMessage:"Project link copied.",copyLinkPrompt:"Copy this project link:",shareError:"Unable to share the project. Please copy the page link from your browser."
 },
 es:{
-pageTitle:"El experimento de $1",navAbout:"La idea",navGoal:"La meta",navPlan:"El plan",
+pageTitle:"El experimento de $1",navAbout:"La idea",navGoal:"La meta",navPlan:"El plan",navRanks:"Clasificación",
 tag:"UNA IDEA PEQUEÑA. UN EXPERIMENTO REAL.",heroLine1:"¿Qué puede comenzar",heroLine2:"con un solo dólar?",
 heroSubtitle:"Soy Christian. Este es un experimento personal para descubrir si pequeñas contribuciones completamente voluntarias pueden sumarse para alcanzar una meta tecnológica importante. Cada actualización será honesta, visible y basada en lo que realmente haya ocurrido.",
 shareButton:"Comparte el experimento",learnButton:"Descubre cómo funciona",shareNote:"Esta página todavía no acepta pagos.",
@@ -209,7 +241,7 @@ step1Title:"Una meta clara",step1Text:"La meta y el uso previsto del dinero se e
 planEyebrow:"EL PLAN",breakdownTitle:"En qué se usaría el dinero",phoneLabel:"Samsung Galaxy Z Fold8 Ultra · 512 GB · Verde Sombra",accessoriesLabel:"Accesorios",protectionLabel:"Protección del dispositivo",pendingEstimate:"Estimación pendiente",breakdownNote:"El precio del teléfono es una referencia de trabajo, no un total definitivo. Los accesorios y la protección todavía no están incluidos.",
 transparencyEyebrow:"SIN SORPRESAS",transparencyTitle:"La transparencia es lo primero",transparencyText:"Este es un proyecto personal de recaudación, no una organización benéfica registrada. No se prometen rendimientos económicos, recompensas ni beneficios a cambio del apoyo. La meta es comunicar con claridad e informar los avances honestamente.",
 rightNowEyebrow:"ESTADO ACTUAL",rightNowTitle:"El experimento se está preparando",rightNowText:"La página ya está publicada, pero todavía no hay métodos de pago habilitados. Por ahora, puedes compartir el enlace del proyecto. Cualquier método de pago futuro se añadirá únicamente después de configurarlo correctamente y bajo supervisión.",
-footer:"Un proyecto personal de Christian.",shareText:"Conoce The $1 Experiment, un proyecto personal y transparente.",copiedMessage:"Enlace del proyecto copiado.",copyLinkPrompt:"Copia el enlace de este proyecto:",shareError:"No se pudo compartir el proyecto. Copia el enlace desde tu navegador."
+rankEyebrow:"LA COMUNIDAD",rankTitle:"Clasificación de colaboradores",rankStatus:"PRÓXIMAMENTE",rankIntro:"Aquí reconoceremos a las 100 personas con mayores contribuciones verificadas. Ningún nombre ni cantidad aparecerá hasta que cada participante decida hacerlo público.",rankEmptyTitle:"Los primeros lugares están esperando",rankEmptyText:"La clasificación se activará cuando estén conectados los pagos seguros, los registros verificados y las opciones de privacidad. No mostraremos nombres de ejemplo ni contribuciones inventadas.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"Las primeras 100 personas con contribuciones verificadas recibirán esta insignia digital limitada y conservarán su número permanente de participante.",amountTitle:"CONTRIBUCIONES PRIVADAS",amountText:"Las cantidades serán privadas por defecto. Si la mayor contribución alcanza los 100 USD, se podrá desbloquear la función para mostrar cantidades, pero cada persona deberá autorizarlo expresamente antes de publicar la suya.",rankNote:"Los números de participante son permanentes. Las posiciones pueden cambiar cuando lleguen nuevas contribuciones verificadas. La publicación es opcional y se puede retirar.",footer:"Un proyecto personal de Christian.",shareText:"Conoce The $1 Experiment, un proyecto personal y transparente.",copiedMessage:"Enlace del proyecto copiado.",copyLinkPrompt:"Copia el enlace de este proyecto:",shareError:"No se pudo compartir el proyecto. Copia el enlace desde tu navegador."
 }};
 function setLanguage(language){
 const copy=translations[language];document.documentElement.lang=language;document.title=copy.pageTitle;
