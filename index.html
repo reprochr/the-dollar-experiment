@@ -174,6 +174,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
       <article class="step"><span class="step-num">03</span><h3 data-i18n="step3Title">Spread the word</h3><p data-i18n="step3Text">Sharing the page is optional and helps more people discover the experiment.</p></article>
     </div>
   </section>
+  <section class="section card" id="community">
+    <div class="eyebrow" data-i18n="communityEyebrow">THE COMMUNITY</div>
+    <h2 data-i18n="communityTitle">Grow the community together</h2>
+    <p class="muted" data-i18n="communityIntro">Joining is free. You do not need to contribute to become a member.</p>
+    <div class="rank-rules">
+      <div class="rank-rule"><strong data-i18n="memberCountLabel">COMMUNITY MEMBERS</strong><span id="community-member-count">—</span></div>
+      <div class="rank-rule"><strong data-i18n="communityTotalLabel">VERIFIED COMMUNITY TOTAL</strong><span id="community-total">—</span></div>
+    </div>
+    <h3 data-i18n="communityGoalsTitle">Community goals</h3>
+    <div id="community-goals" class="rank-list" aria-live="polite"><p class="muted" data-i18n="communityLoading">Community statistics will appear here when the database update is installed.</p></div>
+    <button class="secondary-button" id="community-share" type="button" data-i18n="communityShare">Invite people to discover the project</button>
+    <p class="note" data-i18n="communityPrivacy">Member count and collective totals are shown only as aggregates. Individual identities and contributions stay private unless a person explicitly opts in.</p>
+  </section>
   <section class="section card" id="leaderboard">
     <div class="leaderboard-head">
       <div>
@@ -235,6 +248,30 @@ async function loadPublicLeaderboard(){
   target.replaceChildren(list);
  }catch(error){if(status)status.textContent=language==="es"?"ERROR DE CONEXIÓN":"CONNECTION ERROR";console.error("Unable to load public leaderboard",error)}
 }
+async function loadCommunityStats(){
+ const members=document.getElementById("community-member-count");
+ const total=document.getElementById("community-total");
+ const goals=document.getElementById("community-goals");
+ if(!members||!total||!goals)return;
+ const language=document.documentElement.lang;
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_community_stats",{method:"POST",headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},body:"{}"});
+  if(!response.ok)throw new Error("Community stats request failed: "+response.status);
+  const rows=await response.json();const data=Array.isArray(rows)?rows[0]:rows;if(!data)throw new Error("Empty community stats response");
+  members.textContent=new Intl.NumberFormat(language==="es"?"es-MX":"en-US").format(data.member_count||0);
+  total.textContent=new Intl.NumberFormat(language==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format((data.verified_total_mxn_cents||0)/100);
+  goals.replaceChildren();
+  (data.goals||[]).forEach(goal=>{
+   const card=document.createElement("div");card.className="rank-row";
+   const title=document.createElement("div");title.className="rank-name";title.textContent=goal.title;
+   const description=document.createElement("div");description.className="rank-meta";description.textContent=goal.description||"";
+   const target=document.createElement("div");target.className="rank-amount";
+   const parts=[];if(goal.target_members)parts.push((language==="es"?"Miembros: ":"Members: ")+goal.target_members);if(goal.target_amount_mxn_cents)parts.push(new Intl.NumberFormat(language==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(goal.target_amount_mxn_cxn/100));
+   target.textContent=parts.join(" · ");card.append(title,description,target);goals.append(card);
+  });
+  if(!(data.goals||[]).length){const msg=document.createElement("p");msg.className="muted";msg.textContent=language==="es"?"Pronto anunciaremos las primeras metas comunitarias.":"The first community goals will be announced soon.";goals.append(msg)}
+ }catch(error){console.error("Unable to load community statistics",error);goals.textContent=language==="es"?"Estadísticas temporalmente no disponibles":"Community statistics temporarily unavailable"}
+}
 const translations={
 en:{
 pageTitle:"The $1 Experiment",navAbout:"The idea",navGoal:"The goal",navPlan:"The plan",navRanks:"Leaderboard",
@@ -249,7 +286,7 @@ step1Title:"A clear goal",step1Text:"The target and intended use of funds are st
 planEyebrow:"THE PLAN",breakdownTitle:"Where the money would go",phoneLabel:"Samsung Galaxy Z Fold8 Ultra · 512 GB · Green Shadow",accessoriesLabel:"Accessories",protectionLabel:"Device protection",pendingEstimate:"Estimate pending",breakdownNote:"The phone price is a working reference, not a final total. Accessories and protection are not included yet.",
 transparencyEyebrow:"NO SURPRISES",transparencyTitle:"Built around transparency",transparencyText:"This is a personal fundraising project, not a registered charity. There are no financial returns, rewards, or benefits promised in exchange for support. The goal is to communicate clearly and report progress honestly.",
 rightNowEyebrow:"CURRENT STATUS",rightNowTitle:"The experiment is getting ready",rightNowText:"The page is live, but payment options are not enabled yet. For now, you can share the project link. Any future payment method will be added only after it is properly set up and supervised.",
-rankEyebrow:"THE COMMUNITY",rankTitle:"Supporter Leaderboard",rankStatus:"DATABASE CONNECTED",rankIntro:"The top 100 verified supporters will be recognized here. No names or contribution amounts will appear until the participant chooses to make them public.",rankEmptyTitle:"The first places are still waiting",rankEmptyText:"The leaderboard will go live after secure payments, verified records, and participant privacy choices are connected. No sample names or invented contributions are shown.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"The first 100 people with verified contributions receive this limited digital badge and keep their permanent participant number.",amountTitle:"PRIVATE CONTRIBUTIONS",amountText:"Amounts stay private by default. If the top contribution reaches US$100, the public-amount feature can unlock, but each person must still explicitly consent before their amount is displayed.",rankNote:"Participant numbers are permanent. Leaderboard positions can change as new verified contributions arrive. Public display is optional and can be withdrawn.",footer:"A personal project by Christian.",shareText:"Discover The $1 Experiment — a transparent personal project.",copiedMessage:"Project link copied.",copyLinkPrompt:"Copy this project link:",shareError:"Unable to share the project. Please copy the page link from your browser."
+rankEyebrow:"THE COMMUNITY",rankTitle:"Supporter Leaderboard",rankStatus:"DATABASE CONNECTED",rankIntro:"The top 100 verified supporters will be recognized here. No names or contribution amounts will appear until the participant chooses to make them public.",rankEmptyTitle:"The first places are still waiting",rankEmptyText:"The leaderboard will go live after secure payments, verified records, and participant privacy choices are connected. No sample names or invented contributions are shown.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"The first 100 people with verified contributions receive this limited digital badge and keep their permanent participant number.",amountTitle:"PRIVATE CONTRIBUTIONS",amountText:"Amounts stay private by default. If the top contribution reaches US$100, the public-amount feature can unlock, but each person must still explicitly consent before their amount is displayed.",communityEyebrow:"COMMUNITY",communityTitle:"Grow the community together",communityIntro:"Joining is free. You do not need to contribute to become a member.",memberCountLabel:"COMMUNITY MEMBERS",communityTotalLabel:"VERIFIED COMMUNITY TOTAL",communityGoalsTitle:"Community goals",communityLoading:"Community statistics will appear here when the database update is installed.",communityShare:"Invite people to discover the project",communityPrivacy:"Member count and collective totals are shown only as aggregates. Individual identities and contributions stay private unless a person explicitly opts in.",rankNote:"Participant numbers are permanent. Leaderboard positions can change as new verified contributions arrive. Public display is optional and can be withdrawn.",footer:"A personal project by Christian.",shareText:"Discover The $1 Experiment — a transparent personal project.",copiedMessage:"Project link copied.",copyLinkPrompt:"Copy this project link:",shareError:"Unable to share the project. Please copy the page link from your browser."
 },
 es:{
 pageTitle:"El experimento de $1",navAbout:"La idea",navGoal:"La meta",navPlan:"El plan",navRanks:"Clasificación",
@@ -264,14 +301,14 @@ step1Title:"Una meta clara",step1Text:"La meta y el uso previsto del dinero se e
 planEyebrow:"EL PLAN",breakdownTitle:"En qué se usaría el dinero",phoneLabel:"Samsung Galaxy Z Fold8 Ultra · 512 GB · Verde Sombra",accessoriesLabel:"Accesorios",protectionLabel:"Protección del dispositivo",pendingEstimate:"Estimación pendiente",breakdownNote:"El precio del teléfono es una referencia de trabajo, no un total definitivo. Los accesorios y la protección todavía no están incluidos.",
 transparencyEyebrow:"SIN SORPRESAS",transparencyTitle:"La transparencia es lo primero",transparencyText:"Este es un proyecto personal de recaudación, no una organización benéfica registrada. No se prometen rendimientos económicos, recompensas ni beneficios a cambio del apoyo. La meta es comunicar con claridad e informar los avances honestamente.",
 rightNowEyebrow:"ESTADO ACTUAL",rightNowTitle:"El experimento se está preparando",rightNowText:"La página ya está publicada, pero todavía no hay métodos de pago habilitados. Por ahora, puedes compartir el enlace del proyecto. Cualquier método de pago futuro se añadirá únicamente después de configurarlo correctamente y bajo supervisión.",
-rankEyebrow:"LA COMUNIDAD",rankTitle:"Clasificación de colaboradores",rankStatus:"BASE DE DATOS CONECTADA",rankIntro:"Aquí reconoceremos a las 100 personas con mayores contribuciones verificadas. Ningún nombre ni cantidad aparecerá hasta que cada participante decida hacerlo público.",rankEmptyTitle:"Los primeros lugares están esperando",rankEmptyText:"La clasificación se activará cuando estén conectados los pagos seguros, los registros verificados y las opciones de privacidad. No mostraremos nombres de ejemplo ni contribuciones inventadas.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"Las primeras 100 personas con contribuciones verificadas recibirán esta insignia digital limitada y conservarán su número permanente de participante.",amountTitle:"CONTRIBUCIONES PRIVADAS",amountText:"Las cantidades serán privadas por defecto. Si la mayor contribución alcanza los 100 USD, se podrá desbloquear la función para mostrar cantidades, pero cada persona deberá autorizarlo expresamente antes de publicar la suya.",rankNote:"Los números de participante son permanentes. Las posiciones pueden cambiar cuando lleguen nuevas contribuciones verificadas. La publicación es opcional y se puede retirar.",footer:"Un proyecto personal de Christian.",shareText:"Conoce The $1 Experiment, un proyecto personal y transparente.",copiedMessage:"Enlace del proyecto copiado.",copyLinkPrompt:"Copia el enlace de este proyecto:",shareError:"No se pudo compartir el proyecto. Copia el enlace desde tu navegador."
+rankEyebrow:"LA COMUNIDAD",rankTitle:"Clasificación de colaboradores",rankStatus:"BASE DE DATOS CONECTADA",rankIntro:"Aquí reconoceremos a las 100 personas con mayores contribuciones verificadas. Ningún nombre ni cantidad aparecerá hasta que cada participante decida hacerlo público.",rankEmptyTitle:"Los primeros lugares están esperando",rankEmptyText:"La clasificación se activará cuando estén conectados los pagos seguros, los registros verificados y las opciones de privacidad. No mostraremos nombres de ejemplo ni contribuciones inventadas.",foundingTitle:"SINCE GTA VI · FOUNDING 100",foundingText:"Las primeras 100 personas con contribuciones verificadas recibirán esta insignia digital limitada y conservarán su número permanente de participante.",amountTitle:"CONTRIBUCIONES PRIVADAS",amountText:"Las cantidades serán privadas por defecto. Si la mayor contribución alcanza los 100 USD, se podrá desbloquear la función para mostrar cantidades, pero cada persona deberá autorizarlo expresamente antes de publicar la suya.",communityEyebrow:"LA COMUNIDAD",communityTitle:"Hagamos crecer la comunidad",communityIntro:"Registrarse es gratis. No necesitas aportar dinero para ser miembro.",memberCountLabel:"MIEMBROS DE LA COMUNIDAD",communityTotalLabel:"TOTAL VERIFICADO DE LA COMUNIDAD",communityGoalsTitle:"Metas comunitarias",communityLoading:"Las estadísticas aparecerán aquí cuando se instale la actualización de la base de datos.",communityShare:"Invita a otras personas a conocer el proyecto",communityPrivacy:"El número de miembros y los totales colectivos se muestran de forma agregada. Las identidades y aportaciones individuales permanecen privadas salvo autorización expresa.",rankNote:"Los números de participante son permanentes. Las posiciones pueden cambiar cuando lleguen nuevas contribuciones verificadas. La publicación es opcional y se puede retirar.",footer:"Un proyecto personal de Christian.",shareText:"Conoce The $1 Experiment, un proyecto personal y transparente.",copiedMessage:"Enlace del proyecto copiado.",copyLinkPrompt:"Copia el enlace de este proyecto:",shareError:"No se pudo compartir el proyecto. Copia el enlace desde tu navegador."
 }};
 function setLanguage(language){
 const copy=translations[language];document.documentElement.lang=language;document.title=copy.pageTitle;
 document.querySelectorAll("[data-i18n]").forEach(el=>{if(copy[el.dataset.i18n])el.textContent=copy[el.dataset.i18n]});
 document.querySelectorAll("[data-language]").forEach(button=>{const active=button.dataset.language===language;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
 }
-document.querySelectorAll("[data-language]").forEach(button=>button.addEventListener("click",()=>{setLanguage(button.dataset.language);loadPublicLeaderboard()}));
+document.querySelectorAll("[data-language]").forEach(button=>button.addEventListener("click",()=>{setLanguage(button.dataset.language);loadPublicLeaderboard();loadCommunityStats()}));
 async function shareProject(){
 const language=document.documentElement.lang,copy=translations[language];
 const data={title:document.title,text:copy.shareText,url:window.location.href};
@@ -279,8 +316,9 @@ if(navigator.share){try{await navigator.share(data)}catch(error){if(error.name!=
 if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(window.location.href);alert(copy.copiedMessage)}catch(error){alert(copy.shareError)}return}
 window.prompt(copy.copyLinkPrompt,window.location.href);
 }
-document.querySelectorAll("#share-button,#share-button-bottom").forEach(button=>button.addEventListener("click",shareProject));
+document.querySelectorAll("#share-button,#share-button-bottom,#community-share").forEach(button=>button.addEventListener("click",shareProject));
 loadPublicLeaderboard();
+loadCommunityStats();
 </script>
 </body>
 </html>
