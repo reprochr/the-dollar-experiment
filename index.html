@@ -266,7 +266,7 @@ async function loadCommunityStats(){
    const title=document.createElement("div");title.className="rank-name";title.textContent=goal.title;
    const description=document.createElement("div");description.className="rank-meta";description.textContent=goal.description||"";
    const target=document.createElement("div");target.className="rank-amount";
-   const parts=[];if(goal.target_members)parts.push((language==="es"?"Miembros: ":"Members: ")+goal.target_members);if(goal.target_amount_mxn_cents)parts.push(new Intl.NumberFormat(language==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(goal.target_amount_mxn_cxn/100));
+   const parts=[];if(goal.target_members)parts.push((language==="es"?"Miembros: ":"Members: ")+goal.target_members);if(goal.target_amount_mxn_cents)parts.push(new Intl.NumberFormat(language==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(goal.target_amount_mxn_cents/100));
    target.textContent=parts.join(" · ");card.append(title,description,target);goals.append(card);
   });
   if(!(data.goals||[]).length){const msg=document.createElement("p");msg.className="muted";msg.textContent=language==="es"?"Pronto anunciaremos las primeras metas comunitarias.":"The first community goals will be announced soon.";goals.append(msg)}
