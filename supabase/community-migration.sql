@@ -79,3 +79,25 @@ comment on function public.get_public_community_stats() is
 -- Invite codes are assigned by the trusted registration Edge Function.
 -- Custom titles start as pending and must be moderated before public display.
 -- Do not enable public INSERT/UPDATE policies on private tables.
+ 
+-- Referral milestone: award a special title after five people join through a member's invite.
+-- Count registered members, not link clicks. The registration Edge Function must set
+-- referred_by_participant_id only after validating the invite code.
+create or replace function private.get_referral_recognition(p_participant_id uuid)
+returns table (
+  invited_members bigint,
+  recognition_title text
+)
+language sql
+stable
+security definer
+set search_path = pg_catalog, private
+as $$
+  select
+    count(*)::bigint as invited_members,
+    case when count(*) >= 5 then 'Community Builder' else null end as recognition_title
+  from private.participants
+  where referred_by_participant_id = p_participant_id;
+$$;
+
+revoke all on function private.get_referral_recognition(uuid) from public, anon, authenticated;
