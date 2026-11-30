@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>The $1 Experiment</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #090b10;
+  color: #f5f5f7;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 8%;
+  border-bottom: 1px solid #252832;
+}
+
+.logo { font-weight: bold; letter-spacing: 2px; }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+nav a:hover { color: #f5f5f7; }
+
+.language-switch {
+  display: flex;
+  gap: 5px;
+  padding-left: 16px;
+  border-left: 1px solid #303745;
+}
+
+.language-switch button {
+  margin: 0;
+  padding: 6px 9px;
+  background: transparent;
+  color: #9ca5b5;
+  border: 1px solid transparent;
+  font-size: 13px;
+}
+
+.language-switch button.active {
+  color: #f5f5f7;
+  border-color: #3a4659;
+  background: #141821;
+}
+
+.hero {
+  text-align: center;
+  padding: 96px 20px 80px;
+  background: radial-gradient(ellipse at top, #25344b, #090b10 70%);
+}
+
+.hero-content { max-width: 760px; margin: 0 auto; }
+
+.tag {
+  color: #91b8ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 78px);
+  line-height: 1.08;
+  margin: 22px 0;
+  letter-spacing: -3px;
+}
+
+.subtitle {
+  color: #b7bdca;
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 42px auto;
+  padding: 0 22px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #141821;
+  border: 1px solid #29303c;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+h2 { margin: 0 0 12px; line-height: 1.3; }
+
+.amount {
+  font-size: clamp(36px, 6vw, 48px);
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 10px 0;
+  letter-spacing: -1px;
+}
+
+.muted { color: #9ca5b5; }
+
+.product-name {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 16px 0 5px;
+}
+
+.product-spec { margin: 0; }
+
+.eyebrow {
+  color: #91b8ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.progress {
+  height: 12px;
+  background: #303745;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 22px 0 12px;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #83aaff;
+  border-radius: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.budget-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 16px;
+  margin: 20px 0 0;
+}
+
+.budget-list dt { color: #b7bdca; }
+.budget-list dd { margin: 0; text-align: right; }
+.pending { color: #d3b77d; }
+
+button {
+  background: #83aaff;
+  color: #090b10;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+button:hover { background: #b1caff; }
+button:focus-visible, a:focus-visible { outline: 2px solid #b1caff; outline-offset: 3px; }
+
+.share-note {
+  color: #9ca5b5;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  color: #777f8d;
+  border-top: 1px solid #252832;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .language-switch { padding-left: 12px; }
+  .hero { padding: 72px 20px 60px; }
+  h1 { letter-spacing: -2px; }
+  .subtitle { font-size: 17px; }
+  .container { margin: 28px auto; padding: 0 16px; }
+  .overview-grid { grid-template-columns: 1fr; gap: 0; }
+  .card { padding: 22px; }
+  .budget-list { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">THE $1 EXPERIMENT</div>
+  <nav aria-label="Main navigation">
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#goal" data-i18n="navGoal">The goal</a>
+    <div class="language-switch" role="group" aria-label="Choose language">
+      <button type="button" class="active" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="es" aria-pressed="false">ES</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag" data-i18n="tag">A PERSONAL FUNDRAISING EXPERIMENT</div>
+    <h1>
+      <span data-i18n="heroTitleLine1">Could a dollar at a time</span><br>
+      <span data-i18n="heroTitleLine2">help make this happen?</span>
+    </h1>
+    <p class="subtitle" data-i18n="heroSubtitle">
+      I'm Christian, and I'm testing whether small, voluntary contributions from people around the world can help me buy a Samsung Galaxy Z Fold8 Ultra. I'll share the real costs and only count contributions that are actually received and verified.
+    </p>
+    <button type="button" id="share-button" data-i18n="shareButton">Share this project</button>
+    <p class="share-note" data-i18n="shareNote">No payments are being accepted on this page.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="overview-grid">
+    <section class="card" id="goal">
+      <div class="eyebrow" data-i18n="goalEyebrow">Transparent funding goal</div>
+      <h2 data-i18n="goalTitle">Known target: phone only</h2>
+      <div class="amount">53,499 MXN</div>
+      <p class="muted" data-i18n="goalDescription">
+        This is the stated price for the phone. The final goal will be updated when accessory and protection estimates are available.
+      </p>
+      <div class="progress" role="progressbar" aria-label="Phone-price funding progress" aria-valuemin="0" aria-valuemax="53499" aria-valuenow="0">
+        <div class="bar" id="progress"></div>
+      </div>
+      <div class="stats">
+        <span id="raised" data-i18n="raised">0 MXN raised</span>
+        <span id="percentage" data-i18n="percentage">0% of phone price</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="product-heading">
+      <div class="eyebrow" data-i18n="productEyebrow">The device</div>
+      <h2 class="product-name" id="product-heading">Samsung Galaxy Z Fold8 Ultra</h2>
+      <p class="muted product-spec" data-i18n="productSpecs">512 GB · Graphite</p>
+      <p class="muted" data-i18n="productDescription">This is the specific model and finish the experiment is aiming for.</p>
+    </section>
+  </div>
+
+  <section class="card" id="about">
+    <h2 data-i18n="aboutTitle">Why this experiment?</h2>
+    <p class="muted" data-i18n="aboutText">
+      This is a personal project, not a registered charity. The idea is to see what small voluntary support can make possible, while being open about the goal and progress.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="breakdownTitle">Where the money would go</h2>
+    <dl class="budget-list">
+      <dt data-i18n="phoneLabel">Samsung Galaxy Z Fold8 Ultra 512 GB · Graphite</dt>
+      <dd>53,499 MXN</dd>
+      <dt data-i18n="accessoriesLabel">Accessories</dt>
+      <dd class="pending" data-i18n="pendingEstimate">Estimate pending</dd>
+      <dt data-i18n="protectionLabel">Device protection</dt>
+      <dd class="pending" data-i18n="pendingEstimate">Estimate pending</dd>
+    </dl>
+    <p class="muted" data-i18n="breakdownNote">Accessories and protection are not included in the known phone price or in a final total yet.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="transparencyTitle">Transparency</h2>
+    <p class="muted" data-i18n="transparencyText">
+      The counter starts at zero and will only change when contributions are actually received and verified. There are no promised financial returns, rewards, or benefits.
+    </p>
+  </section>
+</main>
+
+<footer>
+  THE $1 EXPERIMENT · 2026<br><br>
+  <span data-i18n="footer">A personal project by Christian.</span>
+</footer>
+
+<script>
+const translations = {
+  en: {
+    pageTitle: 'The $1 Experiment',
+    navAbout: 'About',
+    navGoal: 'The goal',
+    tag: 'A PERSONAL FUNDRAISING EXPERIMENT',
+    heroTitleLine1: 'Could a dollar at a time',
+    heroTitleLine2: 'help make this happen?',
+    heroSubtitle: "I'm Christian, and I'm testing whether small, voluntary contributions from people around the world can help me buy a Samsung Galaxy Z Fold8 Ultra. I'll share the real costs and only count contributions that are actually received and verified.",
+    shareButton: 'Share this project',
+    shareNote: 'No payments are being accepted on this page.',
+    goalEyebrow: 'Transparent funding goal',
+    goalTitle: 'Known target: phone only',
+    goalDescription: 'This is the stated price for the phone. The final goal will be updated when accessory and protection estimates are available.',
+    raised: '0 MXN raised',
+    percentage: '0% of phone price',
+    productEyebrow: 'The device',
+    productSpecs: '512 GB · Graphite',
+    productDescription: 'This is the specific model and finish the experiment is aiming for.',
+    aboutTitle: 'Why this experiment?',
+    aboutText: 'This is a personal project, not a registered charity. The idea is to see what small voluntary support can make possible, while being open about the goal and progress.',
+    breakdownTitle: 'Where the money would go',
+    phoneLabel: 'Samsung Galaxy Z Fold8 Ultra 512 GB · Graphite',
+    accessoriesLabel: 'Accessories',
+    protectionLabel: 'Device protection',
+    pendingEstimate: 'Estimate pending',
+    breakdownNote: 'Accessories and protection are not included in the known phone price or in a final total yet.',
+    transparencyTitle: 'Transparency',
+    transparencyText: 'The counter starts at zero and will only change when contributions are actually received and verified. There are no promised financial returns, rewards, or benefits.',
+    footer: 'A personal project by Christian.',
+    shareText: 'Discover my personal fundraising experiment.',
+    copiedMessage: 'Project link copied.',
+    copyLinkPrompt: 'Copy this project link:',
+    shareError: 'Unable to share the project. Please copy the page link from your browser.'
+  },
+  es: {
+    pageTitle: 'El experimento de $1',
+    navAbout: 'Acerca del proyecto',
+    navGoal: 'La meta',
+    tag: 'UN EXPERIMENTO PERSONAL DE RECAUDACIÓN',
+    heroTitleLine1: '¿Puede un dólar a la vez',
+    heroTitleLine2: 'ayudar a lograrlo?',
+    heroSubtitle: 'Soy Christian y estoy probando si pequeñas contribuciones voluntarias de personas de todo el mundo pueden ayudarme a comprar un Samsung Galaxy Z Fold8 Ultra. Compartiré los costos reales y solo contaré contribuciones recibidas y verificadas.',
+    shareButton: 'Comparte este proyecto',
+    shareNote: 'Esta página no acepta pagos.',
+    goalEyebrow: 'Meta de recaudación transparente',
+    goalTitle: 'Meta conocida: solo el teléfono',
+    goalDescription: 'Este es el precio indicado para el teléfono. La meta final se actualizará cuando tengamos estimaciones de accesorios y protección.',
+    raised: '0 MXN recaudados',
+    percentage: '0% del precio del teléfono',
+    productEyebrow: 'El dispositivo',
+    productSpecs: '512 GB · Graphite',
+    productDescription: 'Este es el modelo y acabado específicos que busca el experimento.',
+    aboutTitle: '¿Por qué este experimento?',
+    aboutText: 'Este es un proyecto personal, no una organización benéfica registrada. La idea es ver qué pueden lograr pequeñas contribuciones voluntarias, compartiendo claramente la meta y el progreso.',
+    breakdownTitle: 'En qué se usaría el dinero',
+    phoneLabel: 'Samsung Galaxy Z Fold8 Ultra 512 GB · Graphite',
+    accessoriesLabel: 'Accesorios',
+    protectionLabel: 'Protección del dispositivo',
+    pendingEstimate: 'Estimación pendiente',
+    breakdownNote: 'Los accesorios y la protección aún no están incluidos en el precio conocido del teléfono ni en un total final.',
+    transparencyTitle: 'Transparencia',
+    transparencyText: 'El contador empieza en cero y solo cambiará cuando las contribuciones se reciban y verifiquen. No se prometen rendimientos económicos, recompensas ni beneficios.',
+    footer: 'Un proyecto personal de Christian.',
+    shareText: 'Conoce mi experimento personal de recaudación.',
+    copiedMessage: 'Enlace del proyecto copiado.',
+    copyLinkPrompt: 'Copia el enlace de este proyecto:',
+    shareError: 'No se pudo compartir el proyecto. Copia el enlace de la página desde tu navegador.'
+  }
+};
+
+function setLanguage(language) {
+  const copy = translations[language];
+  document.documentElement.lang = language;
+  document.title = copy.pageTitle;
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = copy[element.dataset.i18n];
+  });
+
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    const isActive = button.dataset.language === language;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+document.querySelectorAll('[data-language]').forEach((button) => {
+  button.addEventListener('click', () => setLanguage(button.dataset.language));
+});
+
+document.getElementById('share-button').addEventListener('click', async () => {
+  const language = document.documentElement.lang;
+  const copy = translations[language];
+  const shareData = {
+    title: document.title,
+    text: copy.shareText,
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        alert(copy.shareError);
+      }
+    }
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      alert(copy.copiedMessage);
+    } catch (error) {
+      alert(copy.shareError);
+    }
+    return;
+  }
+
+  window.prompt(copy.copyLinkPrompt, window.location.href);
+});
+</script>
+</body>
+</html>
