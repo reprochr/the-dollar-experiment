@@ -180,7 +180,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
         <div class="eyebrow" data-i18n="rankEyebrow">THE COMMUNITY</div>
         <h2 data-i18n="rankTitle">Supporter Leaderboard</h2>
       </div>
-      <span class="status-pill" data-i18n="rankStatus">COMING SOON</span>
+      <span class="status-pill" id="leaderboard-status">CONNECTING...</span>
     </div>
     <p class="muted" data-i18n="rankIntro">The top 100 verified supporters will be recognized here. No names or contribution amounts will appear until the participant chooses to make them public.</p>
     <div id="leaderboard-results" aria-live="polite"><div class="leaderboard-empty">
@@ -223,16 +223,17 @@ const SUPABASE_URL="https://dxhreqbztndcsgqsebcb.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_6bJM_oL8LSZLeNMhkcpIpg_pS9VFZTB";
 async function loadPublicLeaderboard(){
  const target=document.getElementById("leaderboard-results");if(!target)return;
+ const status=document.getElementById("leaderboard-status");
  const language=document.documentElement.lang;
  try{
   const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_leaderboard",{method:"POST",headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},body:"{}"});
   if(!response.ok)throw new Error("Leaderboard request failed: "+response.status);
-  const rows=await response.json();if(!Array.isArray(rows)||rows.length===0)return;
+  const rows=await response.json();if(status)status.textContent=language==="es"?"CONECTADO":"CONNECTED";if(!Array.isArray(rows)||rows.length===0){const empty=document.createElement("div");empty.className="leaderboard-empty";const title=document.createElement("strong");title.textContent=language==="es"?"La base de datos está conectada":"Database connected";const message=document.createElement("p");message.textContent=language==="es"?"Todavía no hay participantes verificados":"There are no verified supporters yet";empty.replaceChildren(title,message);target.replaceChildren(empty);return;}
   const formatter=new Intl.NumberFormat(language==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0});
   const list=document.createElement("div");list.className="rank-list";
   rows.forEach(row=>{const item=document.createElement("div");item.className="rank-row";const rank=document.createElement("div");rank.className="rank-number";rank.textContent="#"+row.rank;const identity=document.createElement("div");const nickname=document.createElement("div");nickname.className="rank-name";nickname.textContent=row.nickname;const meta=document.createElement("div");meta.className="rank-meta";meta.textContent=(language==="es"?"Participante #":"Participant #")+row.participant_number;identity.append(nickname,meta);const amount=document.createElement("div");amount.className="rank-amount";if(row.total_amount_mxn_cents!==null&&row.total_amount_mxn_cents!==undefined)amount.textContent=formatter.format(row.total_amount_mxn_cents/100);item.append(rank,identity,amount);list.append(item)});
   target.replaceChildren(list);
- }catch(error){console.error("Unable to load public leaderboard",error)}
+ }catch(error){if(status)status.textContent=language==="es"?"ERROR DE CONEXIÓN":"CONNECTION ERROR";console.error("Unable to load public leaderboard",error)}
 }
 const translations={
 en:{
